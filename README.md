@@ -2,8 +2,6 @@
 
 # MeroHisab
 
-**"Mero Hisab" — my own account. Your money, written down.**
-
 A private, self-hosted personal finance ledger for expenses, income, loans,
 budgets, savings goals and AI-powered insights.
 
@@ -300,15 +298,6 @@ Vercel, and verifying the result end to end.
 - LocalStorage is used only for UI preferences and the one-time legacy import.
 - Before publishing, run `git grep -n "service_role\|postgresql://"` to confirm
   no secrets are committed.
-
-## Contributing
-
-Contributions are welcome. Please:
-
-1. Fork the repository and create a branch for your change.
-2. Run `npm run lint` and `npm run build` before opening a pull request.
-3. Run `npm run ml:test` and `npm run ml:lint` if you touched `ml-service/`.
-4. Keep new database changes as an idempotent migration in `supabase/migrations/`.
 
 CI runs the frontend lint/build and the ML service lint/test suite on every
 push and pull request.
