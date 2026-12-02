@@ -1,0 +1,45 @@
+{
+  "name": "merohisab-project",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5500 --strictPort",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "db:migrate": "node --env-file=.env scripts/apply-migration.mjs",
+    "db:migrate:all": "node --env-file=.env scripts/apply-all-migrations.mjs",
+    "db:verify": "node --env-file=.env scripts/verify-stage4.mjs",
+    "ml:dev": "conda run -n ml312 --no-capture-output uvicorn app.main:app --reload --port 7000 --app-dir ml-service",
+    "ml:test": "conda run -n ml312 --no-capture-output pytest ml-service/tests",
+    "ml:lint": "conda run -n ml312 --no-capture-output ruff check ml-service/app ml-service/tests"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "@tailwindcss/vite": "^4.2.4",
+    "framer-motion": "^12.38.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-icons": "^5.6.0",
+    "react-router-dom": "^7.14.2",
+    "recharts": "^3.8.1",
+    "tailwindcss": "^4.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.5.0",
+    "pg": "^8.23.1",
+    "playwright": "^1.65.1",
+    "vite": "^8.0.10"
+  }
+}

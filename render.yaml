@@ -1,0 +1,38 @@
+# Render Blueprint for the MeroHisab ML service.
+#
+# The free instance sleeps after 15 minutes without traffic. The next request
+# waits for a cold start (roughly a minute), and the frontend explains that in
+# its AI panels. No keep-alive ping is configured on purpose.
+#
+# Region: change `oregon` to whichever region is closest to your Supabase
+# project. Values marked `sync: false` are entered in the Render dashboard.
+services:
+  - type: web
+    name: merohisab-ml
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerContext: ./ml-service
+    dockerfilePath: ./ml-service/Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ML_DEFAULT_DATA_SOURCE
+        value: live
+      - key: ML_ALLOW_DEBUG_USER
+        value: "false"
+      - key: ML_CACHE_TTL_SECONDS
+        value: "900"
+      # https://<project-ref>.supabase.co
+      - key: SUPABASE_URL
+        sync: false
+      # Session pooler URI (port 5432), not the direct IPv6-only connection.
+      - key: DATABASE_URL
+        sync: false
+      # The deployed frontend origin, e.g. https://merohisab.vercel.app
+      - key: CORS_ORIGINS
+        sync: false

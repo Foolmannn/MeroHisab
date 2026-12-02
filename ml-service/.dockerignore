@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.conda/
+.env
+.env.*
+!.env.example
+tests/
+artifacts/
+*.log
+.DS_Store
