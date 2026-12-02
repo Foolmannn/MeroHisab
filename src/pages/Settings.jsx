@@ -439,7 +439,7 @@ export default function Settings() {
                     type="button"
                     onClick={() => theme !== "light" && toggleTheme()}
                     aria-pressed={theme === "light"}
-                    className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm transition-colors ${
+                    className={`flex items-center gap-2 cursor-pointer rounded-lg px-3.5 py-1.5 text-sm transition-colors ${
                       theme === "light"
                         ? "bg-surface font-medium text-ink"
                         : "text-ink-soft hover:text-ink"
@@ -452,7 +452,7 @@ export default function Settings() {
                     type="button"
                     onClick={() => theme !== "dark" && toggleTheme()}
                     aria-pressed={theme === "dark"}
-                    className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm transition-colors ${
+                    className={`flex items-center gap-2 cursor-pointer rounded-lg px-3.5 py-1.5 text-sm transition-colors ${
                       theme === "dark"
                         ? "bg-surface font-medium text-ink"
                         : "text-ink-soft hover:text-ink"

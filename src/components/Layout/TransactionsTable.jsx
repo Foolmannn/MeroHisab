@@ -209,7 +209,7 @@ function Row({
         aria-label="Edit entry"
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink"
       >
-        <MdEdit className="h-[18px] w-[18px]" />
+        <MdEdit className="h-[18px] w-[18px] cursor-pointer" />
       </button>
 
       <button
@@ -221,7 +221,7 @@ function Row({
         aria-label="Delete entry"
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense"
       >
-        <MdDeleteOutline className="h-[18px] w-[18px]" />
+        <MdDeleteOutline className="h-[18px] w-[18px] cursor-pointer" />
       </button>
     </li>
   );

@@ -135,13 +135,13 @@ export default function ReportsSection() {
         title="Financial reports"
         description={`${dates.start} to ${dates.end}`}
         actions={
-          <div className="flex rounded-xl border border-hairline bg-surface p-1">
+          <div className="flex rounded-xl border border-hairline bg-surface p-1 ">
             {RANGES.map((option) => (
               <button
                 key={option.value}
                 type="button"
                 onClick={() => setRange(option.value)}
-                className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
+                className={`cursor-pointer rounded-lg px-3 py-1.5 text-sm transition-colors ${
                   range === option.value
                     ? "bg-accent-soft font-medium text-accent-deep"
                     : "text-ink-soft hover:text-ink"

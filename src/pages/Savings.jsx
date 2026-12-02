@@ -489,7 +489,7 @@ export default function Savings() {
                           type="button"
                           onClick={() => openGoalEdit(goal)}
                           aria-label="Edit goal"
-                          className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink cursor-pointer"
                         >
                           <MdEdit className="h-4 w-4" />
                         </button>
@@ -497,7 +497,7 @@ export default function Savings() {
                           type="button"
                           onClick={() => handleDeleteGoal(goal)}
                           aria-label="Delete goal"
-                          className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense cursor-pointer"
                         >
                           <MdDeleteOutline className="h-4 w-4" />
                         </button>
@@ -685,7 +685,7 @@ export default function Savings() {
                                 type="button"
                                 onClick={() => openContributionEdit(row)}
                                 aria-label="Edit contribution"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink cursor-pointer"
                               >
                                 <MdEdit className="h-4 w-4" />
                               </button>
@@ -693,7 +693,7 @@ export default function Savings() {
                                 type="button"
                                 onClick={() => handleDeleteContribution(row.id)}
                                 aria-label="Delete contribution"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense cursor-pointer"
                               >
                                 <MdDeleteOutline className="h-4 w-4" />
                               </button>

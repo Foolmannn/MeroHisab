@@ -57,7 +57,7 @@ export default function Topbar() {
           aria-label={
             theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
           }
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-surface text-ink-soft transition-colors hover:border-hairline-strong hover:text-ink"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-surface text-ink-soft transition-colors hover:border-hairline-strong hover:text-ink cursor-pointer"
         >
           {theme === "dark" ? (
             <MdLightMode className="h-[18px] w-[18px]" />
@@ -72,7 +72,7 @@ export default function Topbar() {
             onClick={() => setShowNotifications(!showNotifications)}
             aria-label="Notifications"
             aria-expanded={showNotifications}
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-surface text-ink-soft transition-colors hover:border-hairline-strong hover:text-ink"
+            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-surface text-ink-soft transition-colors hover:border-hairline-strong hover:text-ink cursor-pointer"
           >
             <MdNotifications className="h-[18px] w-[18px]" />
             {unreadCount > 0 ? (

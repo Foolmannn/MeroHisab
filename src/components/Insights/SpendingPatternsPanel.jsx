@@ -113,13 +113,15 @@ export default function SpendingPatternsPanel({ patterns }) {
                         ?.label || "Unassigned"
                     }`}
                     aria-label={`${formatInsightMonth(assignment.month)} spending pattern`}
-                    className="h-6 flex-1 rounded-md"
+                    className="h-6 flex-1 rounded-md hover:cursor-pointer hover:opacity-80 font-mono text-center text-sm text-on-accent"
                     style={{
                       minWidth: "1.25rem",
                       backgroundColor:
                         patternColors.get(assignment.patternId) || palette.grid,
                     }}
-                  />
+                  >
+                    {formatInsightMonth(assignment.month)}
+                  </span>
                 ))}
               </div>
             </div>

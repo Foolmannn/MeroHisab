@@ -263,7 +263,7 @@ export default function AddIncome() {
                       type="button"
                       onClick={() => handleEdit(entry)}
                       aria-label="Edit income"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink cursor-pointer"
                     >
                       <MdEdit className="h-4 w-4" />
                     </button>
@@ -271,7 +271,7 @@ export default function AddIncome() {
                       type="button"
                       onClick={() => handleDelete(entry)}
                       aria-label="Delete income"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense cursor-pointer"
                     >
                       <MdDeleteOutline className="h-4 w-4" />
                     </button>

@@ -198,7 +198,7 @@ export default function LendSection() {
             description="Open a loan to record a repayment"
             bodyClassName="px-2 pb-2"
           >
-            <LoanList direction="lend" />
+            <LoanList direction="lend"/>
           </Panel>
         </div>
       </div>

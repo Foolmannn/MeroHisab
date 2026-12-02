@@ -94,7 +94,7 @@ export default function QuickEntry() {
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
-        className="flex h-10 items-center gap-2 rounded-xl border border-hairline bg-surface px-3 text-sm text-ink-soft transition-colors hover:border-hairline-strong hover:text-ink"
+        className="flex h-10 items-center gap-2 rounded-xl border border-hairline bg-surface px-3 text-sm text-ink-soft transition-colors hover:border-hairline-strong hover:text-ink cursor-pointer"
       >
         <MdKeyboardCommandKey className="h-[18px] w-[18px]" />
         <span className="hidden sm:inline">Quick entry</span>

@@ -108,7 +108,7 @@ export default function LoanList({ direction }) {
               <button
                 type="button"
                 onClick={() => navigate(`/loan/${loan.id}`)}
-                className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-left"
+                className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-left cursor-pointer"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sunken text-ink-soft">
                   <MdSwapHoriz className="h-4 w-4" />
@@ -141,7 +141,7 @@ export default function LoanList({ direction }) {
                 type="button"
                 onClick={() => handleEdit(loan)}
                 aria-label="Edit loan"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-sunken hover:text-ink cursor-pointer"
               >
                 <MdEdit className="h-[18px] w-[18px]" />
               </button>
@@ -150,7 +150,7 @@ export default function LoanList({ direction }) {
                 type="button"
                 onClick={() => handleDelete(loan)}
                 aria-label="Delete loan"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-expense-soft hover:text-expense cursor-pointer"
               >
                 <MdDeleteOutline className="h-[18px] w-[18px]" />
               </button>

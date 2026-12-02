@@ -27,7 +27,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`inline-flex items-center cursor-pointer font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${
         VARIANT[variant] || VARIANT.secondary
       } ${SIZE[size] || SIZE.md} ${className}`}
       {...rest}

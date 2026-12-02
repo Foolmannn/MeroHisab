@@ -46,7 +46,7 @@ export default function Insights() {
         title="AI insights"
         description="Your financial health, spending patterns and savings outlook, calculated from complete months."
         actions={
-          <Button variant="secondary" onClick={refresh} disabled={loading}>
+          <Button variant="secondary" onClick={refresh} disabled={loading} className="cursor-pointer">
             <MdRefresh className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
