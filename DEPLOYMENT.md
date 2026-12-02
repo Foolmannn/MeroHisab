@@ -175,7 +175,8 @@ command is safe to run more than once.
 2. Open `supabase/migrations/0001_initial_schema.sql` from this repository,
    paste it in and click **Run**.
 3. Repeat for `0002_default_currency_ru.sql`, `0003_report_functions.sql`,
-   `0004_dashboard_summary.sql` and `0005_pin_security.sql`, in that order.
+   `0004_dashboard_summary.sql`, `0005_pin_security.sql` and
+   `0006_default_categories.sql`, in that order.
 
 > Do **not** skip a file. Later migrations depend on the tables and functions
 > created by earlier ones.
@@ -189,6 +190,7 @@ command is safe to run more than once.
 | `0003_report_functions.sql` | Budget progress, savings progress, report summaries and monthly trend |
 | `0004_dashboard_summary.sql` | Repayment-aware dashboard summary |
 | `0005_pin_security.sql` | Hashed transaction PIN storage and PIN-gated write verification |
+| `0006_default_categories.sql` | The full default category list (20 expense + 12 income) and a backfill for accounts created before it |
 
 A `profiles` row and a set of default categories are created automatically for
 every new account.

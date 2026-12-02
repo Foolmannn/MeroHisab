@@ -37,6 +37,7 @@ You can also paste each `.sql` file into the Supabase **SQL Editor** manually.
 | `0003_report_functions.sql` | Budget progress, savings progress, report summaries, trend |
 | `0004_dashboard_summary.sql` | Repayment-aware dashboard summary |
 | `0005_pin_security.sql` | Hashed PIN storage and PIN-gated write verification |
+| `0006_default_categories.sql` | Expanded default category catalogue and backfill for existing accounts |
 
 After the migrations:
 

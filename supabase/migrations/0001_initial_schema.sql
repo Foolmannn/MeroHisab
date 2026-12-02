@@ -554,6 +554,10 @@ begin
 end;
 $$;
 
+-- Later migrations replace this function with a different return type, so it
+-- has to be dropped first: CREATE OR REPLACE cannot change a return type.
+drop function if exists public.get_dashboard_summary();
+
 create or replace function public.get_dashboard_summary()
 returns table (
   total_income numeric,
@@ -599,6 +603,10 @@ as $$
         and status in ('pending', 'partially_repaid')
     ), 0)::numeric as pending_lent;
 $$;
+
+-- Later migrations replace this function with a PIN-taking signature, so it
+-- has to be dropped first: CREATE OR REPLACE cannot change a signature.
+drop function if exists public.delete_user_financial_data();
 
 create or replace function public.delete_user_financial_data()
 returns void

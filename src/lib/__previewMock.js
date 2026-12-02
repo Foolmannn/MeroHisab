@@ -6,6 +6,8 @@
  * bundled into a production build.
  */
 
+import { DEFAULT_CATEGORIES } from "../services/defaultCategories"
+
 const USER_ID = "11111111-1111-4111-8111-111111111111"
 
 const day = (offset) => {
@@ -19,20 +21,7 @@ const monthStart = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`
 }
 
-const CATS = [
-  ["Food", "expense"],
-  ["Transport", "expense"],
-  ["Shopping", "expense"],
-  ["Health", "expense"],
-  ["Other", "expense"],
-  ["Salary", "income"],
-  ["Freelance", "income"],
-  ["Gift", "income"],
-  ["Investments", "income"],
-  ["Refund", "income"],
-]
-
-const categories = CATS.map(([name, kind], i) => ({
+const categories = DEFAULT_CATEGORIES.map(([name, kind], i) => ({
   id: `c${i}`,
   user_id: USER_ID,
   name,
@@ -42,10 +31,12 @@ const categories = CATS.map(([name, kind], i) => ({
   is_default: true,
 }))
 
-const catByName = (name) => {
-  const found = categories.find((c) => c.name === name)
+const catByName = (name, kind) => {
+  const found = categories.find((c) => c.name === name && (!kind || c.kind === kind))
   return found ? { id: found.id, name: found.name, kind: found.kind } : null
 }
+
+const catId = (name, kind) => catByName(name, kind)?.id ?? null
 
 const rawTransactions = [
   { type: "expense", amount: 450, category: "Food", note: "Momo with the team", date: day(1) },
@@ -69,8 +60,8 @@ const transactions = rawTransactions.map((t, i) => ({
   user_id: USER_ID,
   type: t.type,
   amount: t.amount,
-  category_id: catByName(t.category)?.id ?? null,
-  category: catByName(t.category),
+  category_id: catByName(t.category, t.type)?.id ?? null,
+  category: catByName(t.category, t.type),
   date: t.date,
   note: t.note,
   source: "",
@@ -196,7 +187,7 @@ const RPC_DATA = {
     },
     {
       id: "b2",
-      category_id: "c0",
+      category_id: catId("Food", "expense"),
       category_name: "Food",
       amount: 10000,
       spent_amount: 6910,
@@ -205,7 +196,7 @@ const RPC_DATA = {
     },
     {
       id: "b3",
-      category_id: "c2",
+      category_id: catId("Shopping", "expense"),
       category_name: "Shopping",
       amount: 8000,
       spent_amount: 11400,
@@ -214,7 +205,7 @@ const RPC_DATA = {
     },
     {
       id: "b4",
-      category_id: "c1",
+      category_id: catId("Transport", "expense"),
       category_name: "Transport",
       amount: 6000,
       spent_amount: 3900,
@@ -252,11 +243,11 @@ const RPC_DATA = {
     },
   ],
   get_category_breakdown: [
-    { category_id: "c0", category_name: "Food", total: 6910, percent: 30.5 },
-    { category_id: "c2", category_name: "Shopping", total: 11400, percent: 50.3 },
-    { category_id: "c1", category_name: "Transport", total: 3900, percent: 17.2 },
-    { category_id: "c4", category_name: "Other", total: 4900, percent: 21.6 },
-    { category_id: "c3", category_name: "Health", total: 950, percent: 4.2 },
+    { category_id: catId("Food", "expense"), category_name: "Food", total: 6910, percent: 30.5 },
+    { category_id: catId("Shopping", "expense"), category_name: "Shopping", total: 11400, percent: 50.3 },
+    { category_id: catId("Transport", "expense"), category_name: "Transport", total: 3900, percent: 17.2 },
+    { category_id: catId("Other", "expense"), category_name: "Other", total: 4900, percent: 21.6 },
+    { category_id: catId("Health", "expense"), category_name: "Health", total: 950, percent: 4.2 },
   ],
   get_monthly_trend: [
     { month: "2026-06-01", income: 85000, expense: 31500, net: 53500 },

@@ -8,6 +8,7 @@
  */
 
 import { Client } from 'pg'
+import { DEFAULT_CATEGORIES } from '../src/services/defaultCategories.js'
 
 const connectionString = process.env.SUPABASE_DB_URL
 
@@ -107,6 +108,21 @@ const run = async () => {
   check('default categories seeded', catRows.length >= 10, `${catRows.length} rows`)
   const food = catRows.find((c) => c.kind === 'expense' && c.name === 'Food')
   const salary = catRows.find((c) => c.kind === 'income' && c.name === 'Salary')
+
+  section('DEFAULT CATEGORY CATALOGUE')
+  check(
+    'database trigger seeds every default category',
+    catRows.length === DEFAULT_CATEGORIES.length,
+    `db=${catRows.length} app=${DEFAULT_CATEGORIES.length}`,
+  )
+  const missingInDb = DEFAULT_CATEGORIES.filter(
+    ([name, kind]) => !catRows.some((c) => c.kind === kind && c.name === name),
+  )
+  check(
+    'database catalogue matches the app catalogue',
+    missingInDb.length === 0,
+    missingInDb.map(([n, k]) => `${n} (${k})`).join(', '),
+  )
 
   section('TRANSACTIONS')
   const { rows: expenseRows } = await asUser(userA, async () =>
@@ -366,8 +382,22 @@ const run = async () => {
   check('trend net matches', Number(current?.net) === 379.5, `got ${current?.net}`)
 
   section('DATA DELETION RPC')
+  // The deletion RPC is PIN-gated: it only runs once the user has a PIN set.
+  await asUser(userA, async () =>
+    client.query(`select public.set_user_pin('1234')`),
+  )
+
+  const wrongPin = await asUser(userA, async () =>
+    client.query(`select public.delete_user_financial_data('9999')`),
+  ).catch((error) => ({ error }))
+  check(
+    'delete_user_financial_data rejects a wrong PIN',
+    Boolean(wrongPin.error),
+    wrongPin.error ? '' : 'no error raised',
+  )
+
   const { rows: deleteResult } = await asUser(userA, async () =>
-    client.query('select public.delete_user_financial_data()'),
+    client.query(`select public.delete_user_financial_data('1234')`),
   )
   check('delete_user_financial_data ran', deleteResult.length === 1)
 

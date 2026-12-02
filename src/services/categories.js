@@ -1,4 +1,7 @@
 import { supabase } from '../lib/supabase'
+import { DEFAULT_CATEGORIES } from './defaultCategories'
+
+export { DEFAULT_CATEGORIES }
 
 export function mapCategory(row) {
   return {
@@ -23,50 +26,26 @@ export async function listCategories(userId) {
   return (data || []).map(mapCategory)
 }
 
-export const DEFAULT_CATEGORIES = [
-  // Expenses
-  ['Food', 'expense'],
-  ['Transport', 'expense'],
-  ['Rent', 'expense'],
-  ['Utilities', 'expense'],
-  ['Shopping', 'expense'],
-  ['Health', 'expense'],
-  ['Education', 'expense'],
-  ['Entertainment', 'expense'],
-  ['Subscriptions', 'expense'],
-  ['Household', 'expense'],
-  ['Communication', 'expense'],
-  ['Personal Care', 'expense'],
-  ['Travel', 'expense'],
-  ['Insurance', 'expense'],
-  ['Gifts & Donations', 'expense'],
-  ['Loan Repayment', 'expense'],
-  ['Bank Charges', 'expense'],
-  ['Taxes', 'expense'],
-  ['Pets', 'expense'],
-  ['Other', 'expense'],
-
-  // Income
-  ['Salary', 'income'],
-  ['Freelance', 'income'],
-  ['Business', 'income'],
-  ['Investments', 'income'],
-  ['Interest', 'income'],
-  ['Rental Income', 'income'],
-  ['Gift', 'income'],
-  ['Scholarship', 'income'],
-  ['Allowance', 'income'],
-  ['Refund', 'income'],
-  ['Selling', 'income'],
-  ['Other', 'income'],
-];
-
+/**
+ * Make sure the account has every default category.
+ *
+ * New accounts are seeded by the database trigger, but the catalogue can grow
+ * after an account already exists. Only the missing defaults are inserted, so
+ * custom categories are never touched and no write happens once the account
+ * is up to date.
+ */
 export async function ensureDefaultCategories(userId) {
   const existing = await listCategories(userId)
-  if (existing.length > 0) return existing
+  const present = new Set(existing.map((category) => `${category.kind}:${category.name}`))
+
+  const missing = DEFAULT_CATEGORIES.filter(
+    ([name, kind]) => !present.has(`${kind}:${name}`),
+  )
+
+  if (missing.length === 0) return existing
 
   const { error } = await supabase.from('categories').upsert(
-    DEFAULT_CATEGORIES.map(([name, kind]) => ({
+    missing.map(([name, kind]) => ({
       user_id: userId,
       name,
       kind,
