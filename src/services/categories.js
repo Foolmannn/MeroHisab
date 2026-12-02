@@ -23,19 +23,43 @@ export async function listCategories(userId) {
   return (data || []).map(mapCategory)
 }
 
-const DEFAULT_CATEGORIES = [
+export const DEFAULT_CATEGORIES = [
+  // Expenses
   ['Food', 'expense'],
   ['Transport', 'expense'],
+  ['Rent', 'expense'],
+  ['Utilities', 'expense'],
   ['Shopping', 'expense'],
   ['Health', 'expense'],
+  ['Education', 'expense'],
+  ['Entertainment', 'expense'],
+  ['Subscriptions', 'expense'],
+  ['Household', 'expense'],
+  ['Communication', 'expense'],
+  ['Personal Care', 'expense'],
+  ['Travel', 'expense'],
+  ['Insurance', 'expense'],
+  ['Gifts & Donations', 'expense'],
+  ['Loan Repayment', 'expense'],
+  ['Bank Charges', 'expense'],
+  ['Taxes', 'expense'],
+  ['Pets', 'expense'],
   ['Other', 'expense'],
+
+  // Income
   ['Salary', 'income'],
   ['Freelance', 'income'],
-  ['Gift', 'income'],
+  ['Business', 'income'],
   ['Investments', 'income'],
+  ['Interest', 'income'],
+  ['Rental Income', 'income'],
+  ['Gift', 'income'],
+  ['Scholarship', 'income'],
+  ['Allowance', 'income'],
   ['Refund', 'income'],
+  ['Selling', 'income'],
   ['Other', 'income'],
-]
+];
 
 export async function ensureDefaultCategories(userId) {
   const existing = await listCategories(userId)
