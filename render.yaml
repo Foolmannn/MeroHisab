@@ -11,7 +11,7 @@ services:
     name: merohisab-ml
     runtime: docker
     plan: free
-    region: oregon
+    region: singapore
     dockerContext: ./ml-service
     dockerfilePath: ./ml-service/Dockerfile
     healthCheckPath: /api/v1/health
