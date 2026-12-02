@@ -1,4 +1,4 @@
-"""Aggregate insight orchestration for the future dashboard."""
+"""Aggregate insight orchestration for the dashboard."""
 
 from __future__ import annotations
 

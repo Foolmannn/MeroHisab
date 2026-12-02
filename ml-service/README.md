@@ -4,7 +4,7 @@ FastAPI + scikit-learn service that owns all machine-learning work for MeroHisab
 It is **server-side only**: the React app never talks to Supabase with elevated
 credentials, and the browser only renders what this API returns.
 
-## What is implemented (Stages 6–7)
+## What is implemented
 
 | Capability | Model / approach | Endpoint |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ there is no personal history; live reads the signed-in user's Supabase rows.
 ## Architecture
 
 ```
-React (Stage 8) --Bearer JWT--> FastAPI --explicit user-scoped SQL--> Supabase pooler
+React --Bearer JWT--> FastAPI --explicit user-scoped SQL--> Supabase pooler
                                    |
                                    +--> per-user models in a TTL cache
 ```
@@ -146,9 +146,9 @@ Supabase projects created or migrated to asymmetric signing keys issue **ES256**
 access tokens; JWKS verification is used automatically and no JWT secret is
 needed. `SUPABASE_JWT_SECRET` is only for legacy HS256 projects.
 
-## Stage 7 insights
+## Insights
 
-All insight routes accept `source=synthetic|live` like the Stage 6 models.
+All insight routes accept `source=synthetic|live` like the other models.
 
 ```bash
 # Spending modes over the last 12 complete months.
@@ -161,7 +161,7 @@ curl 'http://127.0.0.1:7000/api/v1/insights/health-score?months=6'
 curl 'http://127.0.0.1:7000/api/v1/insights/savings-goals'
 curl 'http://127.0.0.1:7000/api/v1/insights/savings-goals?goal_id=<uuid>'
 
-# One call for the Stage 8 dashboard.
+# One call for the dashboard.
 curl 'http://127.0.0.1:7000/api/v1/insights/summary'
 ```
 
@@ -227,7 +227,7 @@ Errors are structured, and auth errors explain the exact failure:
 }
 ```
 
-## Browser consumption (Stage 8)
+## Browser consumption
 
 The React app uses `VITE_ML_API_URL` (default `http://127.0.0.1:7000`) and sends
 `Authorization: Bearer <supabase-access-token>` from the current user session.
@@ -241,7 +241,7 @@ Never expose the service-role key or database DSN to the browser.
 
 ```bash
 cd ml-service
-pytest              # 77 tests, fully offline via seeded fixtures
+pytest              # 80 tests, fully offline via seeded fixtures
 ruff check app tests
 ruff format --check app tests
 ```
@@ -249,9 +249,9 @@ ruff format --check app tests
 The suite covers authentication, cross-user isolation of synthetic data, model
 cold starts, forecast/anomaly/budget invariants, spending-pattern clustering,
 health-score reweighting, savings projections, response contracts and CORS.
-Live database tests are intentionally not part of the default run because the
-Supabase REST endpoint is unreachable from the agent sandbox; the pooler path is
-covered with a stub database.
+Live database tests are intentionally not part of the default run because they
+require a reachable Supabase project; the pooler path is covered with a stub
+database instead.
 
 ## Docker
 
@@ -268,11 +268,12 @@ free instance sleeps after 15 minutes without traffic; the next request waits
 for a cold start of roughly a minute, and the React app shows a warm-up message
 while it waits.
 
-## Handoff to Stage 8
+## Feature scope
 
-- **Stage 7** is backend-complete: spending patterns, financial health score and
-  savings goal predictions. Receipt OCR and recurring detection were intentionally
-  skipped; recurring rules stay user-created in the React app.
-- **Stage 8** adds `src/services/insights.js` and an `InsightsContext`, attaching
-  the Supabase access token to these endpoints. The aggregate
-  `GET /api/v1/insights/summary` is the recommended single call for the dashboard.
+- Spending patterns, financial health score and savings goal predictions are
+  complete. Receipt OCR and recurring detection were intentionally skipped;
+  recurring rules stay user-created in the React app.
+- The React app reads these endpoints through `src/services/insights.js` and an
+  `InsightsContext`, attaching the Supabase access token to every request. The
+  aggregate `GET /api/v1/insights/summary` is the recommended single call for
+  the dashboard.

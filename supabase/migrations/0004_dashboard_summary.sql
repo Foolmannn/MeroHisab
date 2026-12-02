@@ -1,4 +1,4 @@
--- MeroHisab Stage 4: repayment-aware dashboard summary
+-- MeroHisab: repayment-aware dashboard summary
 -- Requires: supabase/migrations/0001_initial_schema.sql
 
 drop function if exists public.get_dashboard_summary();

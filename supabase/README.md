@@ -34,7 +34,7 @@ You can also paste each `.sql` file into the Supabase **SQL Editor** manually.
 | --- | --- |
 | `0001_initial_schema.sql` | All 9 tables, indexes, triggers, RLS policies, base functions |
 | `0002_default_currency_ru.sql` | Aligns the profile currency default with `रू` |
-| `0003_stage4_functions.sql` | Budget progress, savings progress, report summaries, trend |
+| `0003_report_functions.sql` | Budget progress, savings progress, report summaries, trend |
 | `0004_dashboard_summary.sql` | Repayment-aware dashboard summary |
 | `0005_pin_security.sql` | Hashed PIN storage and PIN-gated write verification |
 
@@ -72,7 +72,7 @@ the browser.
 ## 4. Verify isolation
 
 Run the automated verification suite. It creates two throwaway users, exercises
-every Stage 4 write/read path under the real `authenticated` role (so RLS is
+every write/read path under the real `authenticated` role (so RLS is
 enforced exactly as in the browser), asserts cross-user isolation, then removes
 all test data:
 

@@ -1,4 +1,4 @@
-"""Schemas for the Stage 7 insight features."""
+"""Schemas for the insight features."""
 
 from __future__ import annotations
 

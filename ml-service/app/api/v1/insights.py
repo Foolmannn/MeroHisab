@@ -1,4 +1,4 @@
-"""Stage 7 insight endpoints: patterns, health score and savings projections."""
+"""Insight endpoints: patterns, health score and savings projections."""
 
 from __future__ import annotations
 

@@ -7,24 +7,15 @@ export default function VoiceFloatingButton() {
   const recognitionRef = useRef(null);
 
   useEffect(() => {
-    // Check if browser supports Speech Recognition
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    
+
     if (SpeechRecognition) {
       recognitionRef.current = new SpeechRecognition();
-      recognitionRef.current.continuous = false; // Stops after one phrase
-      recognitionRef.current.interimResults = false; // Only final results
-      recognitionRef.current.lang = "en-US"; // You can change this to 'ne-NP' for Nepali later!
+      recognitionRef.current.continuous = false;
+      recognitionRef.current.interimResults = false;
+      recognitionRef.current.lang = "en-US";
 
-      recognitionRef.current.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        const confidence = event.results[0][0].confidence;
-        
-        // Save to a variable and log
-        const capturedTransaction = transcript;
-        console.log("Captured Voice Entry:", capturedTransaction);
-        console.log("Confidence Score:", (confidence * 100).toFixed(2) + "%");
-        
+      recognitionRef.current.onresult = () => {
         setIsListening(false);
       };
 

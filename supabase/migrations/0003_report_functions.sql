@@ -1,4 +1,4 @@
--- MeroHisab Stage 4: budgets, savings goals, and report summaries
+-- MeroHisab: budgets, savings goals, and report summaries
 -- Requires: supabase/migrations/0001_initial_schema.sql
 
 -- ---------------------------------------------------------------------------

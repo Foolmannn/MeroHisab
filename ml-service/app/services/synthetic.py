@@ -1,6 +1,6 @@
 """Deterministic synthetic household data.
 
-This is the Stage 6 bootstrap source: it lets every model endpoint be built and
+This is the bootstrap source: it lets every model endpoint be built and
 tested before any personal financial history exists. Nothing here is ever
 written to Supabase — the generated rows live in memory only.
 """

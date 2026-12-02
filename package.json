@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "db:migrate": "node --env-file=.env scripts/apply-migration.mjs",
     "db:migrate:all": "node --env-file=.env scripts/apply-all-migrations.mjs",
-    "db:verify": "node --env-file=.env scripts/verify-stage4.mjs",
+    "db:verify": "node --env-file=.env scripts/verify-database.mjs",
     "ml:dev": "conda run -n ml312 --no-capture-output uvicorn app.main:app --reload --port 7000 --app-dir ml-service",
     "ml:test": "conda run -n ml312 --no-capture-output pytest ml-service/tests",
     "ml:lint": "conda run -n ml312 --no-capture-output ruff check ml-service/app ml-service/tests"

@@ -1,4 +1,10 @@
-/* TEMPORARY visual-preview mock. Removed after the screenshot pass. */
+/**
+ * In-memory Supabase double used by the visual preview mode.
+ *
+ * It is loaded only in development builds (`?mock=1` in the URL) so the UI can
+ * be explored without a live project. It never holds real data and is never
+ * bundled into a production build.
+ */
 
 const USER_ID = "11111111-1111-4111-8111-111111111111"
 

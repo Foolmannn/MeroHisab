@@ -1,10 +1,10 @@
 /**
- * MeroHisab Stage 4 database verification
+ * MeroHisab database verification
  *
- * Exercises every Stage 4 write/read path under the real `authenticated`
- * role so RLS policies are enforced exactly as they are in the browser.
+ * Exercises every write/read path under the real `authenticated` role so RLS
+ * policies are enforced exactly as they are in the browser.
  *
- * Run with: node --env-file=.env scripts/verify-stage4.mjs
+ * Run with: node --env-file=.env scripts/verify-database.mjs
  */
 
 import { Client } from 'pg'
@@ -19,7 +19,7 @@ if (!connectionString) {
 const client = new Client({
   connectionString,
   ssl: { rejectUnauthorized: false },
-  application_name: 'merohisab-stage4-verify',
+  application_name: 'merohisab-db-verify',
 })
 
 let passed = 0
@@ -112,7 +112,7 @@ const run = async () => {
   const { rows: expenseRows } = await asUser(userA, async () =>
     client.query(
       `insert into public.transactions (user_id, type, amount, category_id, date, note)
-       values ($1, 'expense', 120.50, $2, $3, 'stage4 expense') returning *`,
+       values ($1, 'expense', 120.50, $2, $3, 'verification expense') returning *`,
       [userA, food.id, today],
     ),
   )
@@ -121,7 +121,7 @@ const run = async () => {
   const { rows: incomeRows } = await asUser(userA, async () =>
     client.query(
       `insert into public.transactions (user_id, type, amount, category_id, date, note)
-       values ($1, 'income', 500, $2, $3, 'stage4 income') returning *`,
+       values ($1, 'income', 500, $2, $3, 'verification income') returning *`,
       [userA, salary.id, today],
     ),
   )

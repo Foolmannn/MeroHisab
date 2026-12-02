@@ -23,7 +23,7 @@ export class MlApiError extends Error {
   }
 }
 
-/** The temporary Supabase preview has no real access token for the ML service. */
+/** Preview mode has no real access token, so the ML service cannot be called. */
 export function isPreviewMode() {
   // The mock client is a development-only tool; never let a production build
   // switch to it from a query string.

@@ -33,6 +33,6 @@ services:
       # Session pooler URI (port 5432), not the direct IPv6-only connection.
       - key: DATABASE_URL
         sync: false
-      # The deployed frontend origin, e.g. https://merohisab.vercel.app
+      # The deployed frontend origin, e.g. https://your-app.vercel.app
       - key: CORS_ORIGINS
         sync: false
