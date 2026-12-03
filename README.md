@@ -304,4 +304,14 @@ push and pull request.
 
 ## License
 
-[MIT](LICENSE) © 2026 Foolmannn
+This project is licensed under the
+PolyForm Noncommercial License 1.0.0.
+
+You are free to use, study, modify, and distribute
+this software for non-commercial purposes.
+
+Commercial use, redistribution for commercial
+purposes, or commercial exploitation requires
+prior written permission from the author.
+
+See the LICENSE file for full terms.
