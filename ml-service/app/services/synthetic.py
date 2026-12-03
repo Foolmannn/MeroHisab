@@ -14,6 +14,7 @@ from typing import Any
 
 import numpy as np
 
+from ..categories import DEFAULT_CATEGORIES
 from ..utils import (
     add_months,
     add_months_to_date,
@@ -22,20 +23,40 @@ from ..utils import (
     round_amount,
 )
 
-# (name, kind, color)
+# (name, kind, color) — mirrors the default catalogue of the React app.
 CATEGORY_SPECS: tuple[tuple[str, str, str], ...] = (
     ("Food", "expense", "#C2593F"),
     ("Transport", "expense", "#2E7D5B"),
-    ("Shopping", "expense", "#A97216"),
-    ("Health", "expense", "#B83B3B"),
     ("Rent", "expense", "#6E6359"),
     ("Utilities", "expense", "#9C8F82"),
+    ("Shopping", "expense", "#A97216"),
+    ("Health", "expense", "#B83B3B"),
+    ("Education", "expense", "#3F6C9B"),
+    ("Entertainment", "expense", "#8C4FA3"),
+    ("Subscriptions", "expense", "#5A7D9A"),
+    ("Household", "expense", "#7E7166"),
+    ("Communication", "expense", "#4F8A8B"),
+    ("Personal Care", "expense", "#B56576"),
+    ("Travel", "expense", "#2C6E9B"),
+    ("Insurance", "expense", "#5F6B7A"),
+    ("Gifts & Donations", "expense", "#A97216"),
+    ("Loan Repayment", "expense", "#6E6359"),
+    ("Bank Charges", "expense", "#9C8F82"),
+    ("Taxes", "expense", "#8A6A3B"),
+    ("Pets", "expense", "#7A8B3F"),
     ("Other", "expense", "#7E7166"),
     ("Salary", "income", "#2E7D5B"),
     ("Freelance", "income", "#52B788"),
-    ("Gift", "income", "#A97216"),
-    ("Refund", "income", "#C2593F"),
+    ("Business", "income", "#3F8F5B"),
     ("Investments", "income", "#6E6359"),
+    ("Interest", "income", "#7E7166"),
+    ("Rental Income", "income", "#4F8A8B"),
+    ("Gift", "income", "#A97216"),
+    ("Scholarship", "income", "#3F6C9B"),
+    ("Allowance", "income", "#B56576"),
+    ("Refund", "income", "#C2593F"),
+    ("Selling", "income", "#8C4FA3"),
+    ("Other", "income", "#9C8F82"),
 )
 
 NOTES: dict[str, tuple[str, ...]] = {
@@ -61,6 +82,8 @@ NOTES: dict[str, tuple[str, ...]] = {
         "auto rickshaw",
         "metro card",
     ),
+    "Rent": ("house rent", "घर भाडा", "monthly rent"),
+    "Utilities": ("electricity bill", "water bill", "internet", "बिजुली बिल", "इन्टरनेट"),
     "Shopping": (
         "clothes",
         "shoe purchase",
@@ -79,14 +102,111 @@ NOTES: dict[str, tuple[str, ...]] = {
         "डाक्टर",
         "hospital checkup",
     ),
-    "Rent": ("house rent", "घर भाडा", "monthly rent"),
-    "Utilities": ("electricity bill", "water bill", "internet", "बिजुली बिल", "इन्टरनेट"),
-    "Other": ("miscellaneous", "donation", "temple", "मन्दिर दान", "household items"),
+    "Education": (
+        "school fees",
+        "tuition class",
+        "course fee",
+        "exam fee",
+        "textbook purchase",
+        "स्कूल फीस",
+        "ट्यूशन कक्षा",
+    ),
+    "Entertainment": (
+        "movie ticket",
+        "concert tickets",
+        "weekend gaming",
+        "festival entry",
+        "फिल्म टिकट",
+        "त्योहार",
+    ),
+    "Subscriptions": (
+        "netflix subscription",
+        "spotify subscription",
+        "youtube premium",
+        "hotstar subscription",
+    ),
+    "Household": (
+        "household furniture",
+        "kitchen appliance",
+        "washing machine repair",
+        "cleaning supplies",
+        "घरेलू सामान",
+    ),
+    "Communication": (
+        "mobile recharge",
+        "phone bill",
+        "internet bill",
+        "sim card",
+        "मोबाइल रिचार्ज",
+    ),
+    "Personal Care": (
+        "haircut",
+        "salon visit",
+        "gym membership",
+        "skincare products",
+        "सलून",
+    ),
+    "Travel": (
+        "family trip",
+        "flight tickets",
+        "hotel booking",
+        "holiday luggage",
+        "यात्रा बुकिंग",
+    ),
+    "Insurance": (
+        "life insurance premium",
+        "vehicle insurance policy",
+        "health insurance renewal",
+        "बीमा प्रीमियम",
+    ),
+    "Gifts & Donations": (
+        "gift for cousin",
+        "temple donation",
+        "charity contribution",
+        "उपहार",
+        "मन्दिर दान",
+    ),
+    "Loan Repayment": (
+        "loan emi",
+        "monthly installment",
+        "bank loan repayment",
+        "ईएमआई किस्त",
+    ),
+    "Bank Charges": (
+        "bank service charge",
+        "atm withdrawal fee",
+        "account maintenance charge",
+        "बैंक शुल्क",
+    ),
+    "Taxes": (
+        "income tax payment",
+        "property tax",
+        "gst payment",
+        "जीएसटी भुक्तानी",
+    ),
+    "Pets": (
+        "pet food",
+        "vet visit for puppy",
+        "cat litter",
+        "कुत्ता दाना",
+    ),
+    "Other": ("miscellaneous", "cash withdrawal", "unknown expense", "विविध खर्च"),
     "Salary": ("monthly salary", "तलब"),
     "Freelance": ("freelance project", "side gig", "फ्रिल्यान्स"),
+    "Business": (
+        "business income",
+        "shop revenue",
+        "client invoice payment",
+        "व्यापार आय",
+    ),
+    "Investments": ("dividend", "mutual fund return", "लगानी प्रतिफल"),
+    "Interest": ("bank interest", "interest earned", "ब्याज"),
+    "Rental Income": ("rent received from tenant", "rental income", "किराया आय"),
     "Gift": ("gift received", "उपहार"),
+    "Scholarship": ("scholarship grant", "stipend", "छात्रवृत्ति"),
+    "Allowance": ("monthly allowance", "pocket money", "भत्ता"),
     "Refund": ("refund", "फिर्ता"),
-    "Investments": ("dividend", "interest", "लगानी प्रतिफल"),
+    "Selling": ("sold old laptop", "sale proceeds", "बिक्री"),
 }
 
 BUDGET_BASE = {
@@ -96,6 +216,19 @@ BUDGET_BASE = {
     "Health": 2000,
     "Rent": 16000,
     "Utilities": 3000,
+    "Education": 2500,
+    "Entertainment": 1500,
+    "Subscriptions": 800,
+    "Household": 2000,
+    "Communication": 1000,
+    "Personal Care": 1500,
+    "Travel": 4000,
+    "Insurance": 2500,
+    "Gifts & Donations": 1000,
+    "Loan Repayment": 4500,
+    "Bank Charges": 500,
+    "Taxes": 2000,
+    "Pets": 1500,
     "Other": 4000,
 }
 
@@ -128,7 +261,8 @@ def _generate_cached(seed: int, months: int, end_month: str) -> dict[str, Any]:
         all_months = [end_month]
 
     categories: list[dict[str, Any]] = []
-    category_by_name: dict[str, dict[str, Any]] = {}
+    # "Other" exists for both kinds, so categories are keyed by kind *and* name.
+    category_by_key: dict[tuple[str, str], dict[str, Any]] = {}
     for name, kind, color in CATEGORY_SPECS:
         category = {
             "id": _category_id(seed, kind, name),
@@ -136,22 +270,10 @@ def _generate_cached(seed: int, months: int, end_month: str) -> dict[str, Any]:
             "kind": kind,
             "color": color,
             "icon": None,
-            "is_default": name
-            in {
-                "Food",
-                "Transport",
-                "Shopping",
-                "Health",
-                "Other",
-                "Salary",
-                "Freelance",
-                "Gift",
-                "Investments",
-                "Refund",
-            },
+            "is_default": (name, kind) in set(DEFAULT_CATEGORIES),
         }
         categories.append(category)
-        category_by_name[name] = category
+        category_by_key[(kind, name)] = category
 
     transactions: list[dict[str, Any]] = []
     anomaly_ids: list[str] = []
@@ -169,7 +291,7 @@ def _generate_cached(seed: int, months: int, end_month: str) -> dict[str, Any]:
     ) -> dict[str, Any]:
         nonlocal sequence
         sequence += 1
-        category = category_by_name[category_name]
+        category = category_by_key[(tx_type, category_name)]
         hour = rng_hour if rng_hour is not None else int(rng.integers(7, 22))
         minute = int(rng.integers(0, 60))
         created = datetime.combine(day, time(hour=hour, minute=minute)).isoformat()
@@ -243,6 +365,60 @@ def _generate_cached(seed: int, months: int, end_month: str) -> dict[str, Any]:
                 note=str(rng.choice(NOTES["Investments"])),
                 source="investment",
             )
+        if rng.random() < 0.30:
+            add(
+                random_day(month),
+                tx_type="income",
+                amount=float(rng.uniform(2500, 15000)),
+                category_name="Business",
+                note=str(rng.choice(NOTES["Business"])),
+                source="business",
+            )
+        if rng.random() < 0.35:
+            add(
+                random_day(month),
+                tx_type="income",
+                amount=float(rng.uniform(150, 1800)),
+                category_name="Interest",
+                note=str(rng.choice(NOTES["Interest"])),
+                source="interest",
+            )
+        if rng.random() < 0.18:
+            add(
+                random_day(month),
+                tx_type="income",
+                amount=float(rng.uniform(8000, 22000)),
+                category_name="Rental Income",
+                note=str(rng.choice(NOTES["Rental Income"])),
+                source="rental",
+            )
+        if rng.random() < 0.08:
+            add(
+                random_day(month),
+                tx_type="income",
+                amount=float(rng.uniform(3000, 25000)),
+                category_name="Scholarship",
+                note=str(rng.choice(NOTES["Scholarship"])),
+                source="scholarship",
+            )
+        if rng.random() < 0.20:
+            add(
+                random_day(month),
+                tx_type="income",
+                amount=float(rng.uniform(1000, 6000)),
+                category_name="Allowance",
+                note=str(rng.choice(NOTES["Allowance"])),
+                source="allowance",
+            )
+        if rng.random() < 0.12:
+            add(
+                random_day(month),
+                tx_type="income",
+                amount=float(rng.uniform(500, 9000)),
+                category_name="Selling",
+                note=str(rng.choice(NOTES["Selling"])),
+                source="selling",
+            )
 
         # Fixed monthly expenses --------------------------------------------
         add(
@@ -259,6 +435,36 @@ def _generate_cached(seed: int, months: int, end_month: str) -> dict[str, Any]:
             category_name="Utilities",
             note=str(rng.choice(NOTES["Utilities"])),
         )
+        add(
+            random_day(month, day=8),
+            tx_type="expense",
+            amount=float(rng.normal(650, 60)),
+            category_name="Subscriptions",
+            note=str(rng.choice(NOTES["Subscriptions"])),
+        )
+        add(
+            random_day(month, day=12),
+            tx_type="expense",
+            amount=float(rng.normal(800, 120)),
+            category_name="Communication",
+            note=str(rng.choice(NOTES["Communication"])),
+        )
+        if rng.random() < 0.5:
+            add(
+                random_day(month, day=14),
+                tx_type="expense",
+                amount=float(rng.normal(4500, 400)),
+                category_name="Insurance",
+                note=str(rng.choice(NOTES["Insurance"])),
+            )
+        if rng.random() < 0.35:
+            add(
+                random_day(month, day=16),
+                tx_type="expense",
+                amount=float(rng.normal(9000, 700)),
+                category_name="Loan Repayment",
+                note=str(rng.choice(NOTES["Loan Repayment"])),
+            )
 
         # Variable expenses --------------------------------------------------
         for _ in range(int(rng.integers(9, 15))):
@@ -301,13 +507,85 @@ def _generate_cached(seed: int, months: int, end_month: str) -> dict[str, Any]:
                 category_name="Other",
                 note=str(rng.choice(NOTES["Other"])),
             )
+        for _ in range(int(rng.integers(0, 3))):
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=7.8, sigma=0.5)),
+                category_name="Education",
+                note=str(rng.choice(NOTES["Education"])),
+            )
+        for _ in range(int(rng.integers(1, 4))):
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=6.8, sigma=0.5)),
+                category_name="Entertainment",
+                note=str(rng.choice(NOTES["Entertainment"])),
+            )
+        if rng.random() < 0.5:
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=8.5, sigma=0.5)),
+                category_name="Household",
+                note=str(rng.choice(NOTES["Household"])),
+            )
+        for _ in range(int(rng.integers(0, 3))):
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=7.0, sigma=0.5)),
+                category_name="Personal Care",
+                note=str(rng.choice(NOTES["Personal Care"])),
+            )
+        if rng.random() < 0.35:
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=9.4, sigma=0.5)),
+                category_name="Travel",
+                note=str(rng.choice(NOTES["Travel"])),
+            )
+        if rng.random() < 0.4:
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=7.6, sigma=0.5)),
+                category_name="Gifts & Donations",
+                note=str(rng.choice(NOTES["Gifts & Donations"])),
+            )
+        if rng.random() < 0.5:
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=5.7, sigma=0.4)),
+                category_name="Bank Charges",
+                note=str(rng.choice(NOTES["Bank Charges"])),
+            )
+        if rng.random() < 0.25:
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=8.5, sigma=0.5)),
+                category_name="Taxes",
+                note=str(rng.choice(NOTES["Taxes"])),
+            )
+        if rng.random() < 0.35:
+            add(
+                random_day(month),
+                tx_type="expense",
+                amount=float(rng.lognormal(mean=7.3, sigma=0.5)),
+                category_name="Pets",
+                note=str(rng.choice(NOTES["Pets"])),
+            )
 
     # Injected anomalies in the last three months --------------------------
     anomaly_specs = [
         ("Health", 22000, "Emergency hospital visit", -2),
         ("Shopping", 62000, "New laptop purchase", -2),
-        ("Other", 15000, "Wedding gift contribution", -1),
-        ("Transport", 11000, "Flight ticket", -1),
+        ("Gifts & Donations", 15000, "Wedding gift contribution", -1),
+        ("Travel", 48000, "Family trip flight tickets", -1),
     ]
     for category_name, base_amount, note, month_offset in anomaly_specs:
         target_month = all_months[max(0, len(all_months) + month_offset)]
@@ -337,7 +615,7 @@ def _generate_cached(seed: int, months: int, end_month: str) -> dict[str, Any]:
                         )
                     ),
                     "month": month,
-                    "category_id": category_by_name[name]["id"],
+                    "category_id": category_by_key[("expense", name)]["id"],
                     "category_name": name,
                     "amount": amount,
                 }

@@ -66,14 +66,25 @@ def train_categorizer_endpoint(
     cache: TTLCache = Depends(get_cache),
     settings: Settings = Depends(get_app_settings),
 ) -> TrainResponse:
-    model = get_categorizer(repository, user.id, cache, settings, force=True)
+    model = get_categorizer(
+        repository,
+        user.id,
+        cache,
+        settings,
+        force=True,
+        cross_validate=True,
+    )
     categories = repository.get_categories(user.id)
     names = {str(category["id"]): str(category["name"]) for category in categories}
-    classes = [names.get(class_id, class_id) for class_id in model.classes]
+    classes: list[str] = []
+    for class_id in model.classes:
+        name = names.get(class_id, class_id)
+        if name not in classes:
+            classes.append(name)
     warnings = []
     if not model.trained:
         warnings.append(
-            f"Only {model.samples} labelled expense rows are available; "
+            f"Only {model.samples} labelled rows are available; "
             f"need at least {settings.ml_min_categorizer_samples} to train."
         )
     meta = Meta(
@@ -89,6 +100,7 @@ def train_categorizer_endpoint(
             trained=model.trained,
             samples=model.samples,
             classes=classes,
+            seeded_samples=model.seeded_samples("expense") + model.seeded_samples("income"),
             train_accuracy=model.train_accuracy,
             cv_accuracy=model.cv_accuracy,
         ),

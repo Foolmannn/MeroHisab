@@ -8,7 +8,7 @@ credentials, and the browser only renders what this API returns.
 
 | Capability | Model / approach | Endpoint |
 | --- | --- | --- |
-| Smart expense categorisation | TF-IDF (word + character n-grams) + Logistic Regression, keyword fallback | `POST /api/v1/categorize` |
+| Smart expense and income categorisation | TF-IDF (word + character n-grams) + Logistic Regression, seeded with the default catalogue, keyword fallback | `POST /api/v1/categorize` |
 | Expense forecasting | Linear trend, seasonal linear model, ARIMA for 24+ months | `GET /api/v1/forecast/expenses` |
 | Anomaly detection | Isolation Forest + robust median/MAD baselines | `GET /api/v1/anomalies` |
 | Budget recommendations | Robust monthly medians with income capping | `GET /api/v1/budgets/recommendations` |
@@ -41,6 +41,31 @@ React --Bearer JWT--> FastAPI --explicit user-scoped SQL--> Supabase pooler
 - **Cold start:** below the configured threshold the API returns a usable
   fallback (keyword categories, robust baselines, median budgets) with
   `meta.insufficient_data = true` and an explanatory warning.
+
+## Categorisation
+
+The categoriser is trained per user, per transaction kind, from that user's own
+labelled transactions. It is *seeded* with the default category catalogue so
+that every category an account owns is learnable straight away.
+
+- **Catalogue.** `app/categories.py` mirrors `src/services/defaultCategories.js`
+  (20 expense + 12 income categories) and owns the keyword rules for each of
+  them. `tests/test_categories.py` fails if the two catalogues drift apart.
+- **Seeding.** A category with fewer than four of the user's own rows is topped
+  up with keyword examples derived from the catalogue, so `Travel`, `Education`
+  or `Bank Charges` can be suggested even when the account has only a handful
+  of notes. Custom categories are seeded from the words of their own name.
+- **Two models.** Expenses and income are trained separately and never suggest
+  each other's categories. Income used to be keyword-only; it now uses the
+  trained model whenever the account has enough labelled income rows.
+- **Keyword fallback.** When there is not enough history for a model, the
+  keyword rules answer instead. They match on word boundaries (so `bus` never
+  matches `business` and `charge` never matches `recharge`), weigh multi-word
+  phrases higher, and fall back to the matching `Other` category when a note is
+  not recognised.
+- **Blending.** The trained probabilities and the keyword distribution are
+  combined, so a category the model has never seen can still surface as an
+  alternative without overriding what the personal history says.
 
 ## Setup with conda
 
@@ -206,7 +231,7 @@ Successful model responses share an envelope:
   "data": { "...": "feature-specific" },
   "meta": {
     "source": "synthetic",
-    "model_version": "categorizer-v1",
+    "model_version": "categorizer-v2",
     "trained_at": "2026-12-01T06:00:00Z",
     "sample_size": 611,
     "insufficient_data": false,
@@ -241,17 +266,18 @@ Never expose the service-role key or database DSN to the browser.
 
 ```bash
 cd ml-service
-pytest              # 80 tests, fully offline via seeded fixtures
+pytest              # 152 tests, fully offline via seeded fixtures
 ruff check app tests
 ruff format --check app tests
 ```
 
 The suite covers authentication, cross-user isolation of synthetic data, model
-cold starts, forecast/anomaly/budget invariants, spending-pattern clustering,
-health-score reweighting, savings projections, response contracts and CORS.
-Live database tests are intentionally not part of the default run because they
-require a reachable Supabase project; the pooler path is covered with a stub
-database instead.
+cold starts, the default category catalogue and its drift check, categorisation
+of every default expense and income category, forecast/anomaly/budget
+invariants, spending-pattern clustering, health-score reweighting, savings
+projections, response contracts and CORS. Live database tests are intentionally
+not part of the default run because they require a reachable Supabase project;
+the pooler path is covered with a stub database instead.
 
 ## Docker
 

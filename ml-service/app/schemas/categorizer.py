@@ -39,6 +39,7 @@ class TrainData(BaseModel):
     trained: bool
     samples: int
     classes: list[str]
+    seeded_samples: int = 0
     train_accuracy: float | None = None
     cv_accuracy: float | None = None
 
