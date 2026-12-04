@@ -1,4 +1,4 @@
-# Supabase setup
+# Supabase  setup
 
 This folder contains the database migrations that create the MeroHisab schema,
 Row Level Security policies, triggers, and helper functions.
