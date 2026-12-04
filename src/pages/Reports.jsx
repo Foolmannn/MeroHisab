@@ -116,7 +116,7 @@ export default function ReportsSection() {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `MeroHisab_Report_${range}.csv`;
+      link.download = `MeroHisab_Report_${range}_${dates.start}_to_${dates.end}.csv`;
       link.click();
       window.URL.revokeObjectURL(url);
     } catch (err) {
